@@ -140,14 +140,14 @@
   .popup-message { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
 
   .popup-highlight-box {
-    background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(14, 165, 233, 0.12));
-    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(20, 184, 166, 0.12));
+    border: 1px solid var(--green);
     border-radius: 12px;
     padding: 16px;
     margin-bottom: 20px;
   }
   .popup-highlight-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
-  .popup-highlight-value { font-size: 32px; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .popup-highlight-value { font-size: 32px; font-weight: 800; color: var(--green); display: flex; align-items: center; justify-content: center; gap: 8px; }
   .popup-highlight-value .unit { font-size: 18px; color: var(--text-secondary); font-weight: 600; }
 
   .popup-breakdown { background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
@@ -155,24 +155,21 @@
   .popup-breakdown-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; transition: all 0.15s; }
   .popup-breakdown-row:last-of-type { margin-bottom: 0; }
   .popup-breakdown-row.success { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.25); }
-  .popup-breakdown-row.warning { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); }
   .popup-breakdown-left { display: flex; align-items: center; gap: 10px; flex: 1; }
   .popup-breakdown-icon { font-size: 18px; flex-shrink: 0; }
   .popup-breakdown-label { font-size: 12px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
   .popup-breakdown-sublabel { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
   .popup-breakdown-amount { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; padding-left: 10px; }
   .popup-breakdown-amount.success { color: var(--green); }
-  .popup-breakdown-amount.warning { color: var(--warning); }
 
   .popup-progress-wrapper { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-light); }
   .popup-progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: var(--text-secondary); font-weight: 500; }
-  .popup-progress-pct { color: var(--accent); font-weight: 700; font-size: 12px; }
+  .popup-progress-pct { color: var(--green); font-weight: 700; font-size: 12px; }
   .popup-progress-bar { height: 6px; background: var(--bg-tertiary); border-radius: 3px; overflow: hidden; position: relative; }
-  .popup-progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--accent)); border-radius: 3px; position: relative; transition: width 1s ease-out; box-shadow: 0 0 8px rgba(20, 184, 166, 0.5); }
+  .popup-progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--accent)); border-radius: 3px; position: relative; transition: width 1s ease-out; box-shadow: 0 0 8px rgba(34, 197, 94, 0.5); }
   .popup-progress-fill::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: progressShine 2s infinite; }
   @keyframes progressShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  /* ===== SYSTEM UPDATE BOX ===== */
   .popup-update-box {
     background: var(--info-light);
     border: 1px solid rgba(59, 130, 246, 0.3);
@@ -207,7 +204,7 @@
   .popup-update-list li .update-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
   .popup-update-list li strong { color: var(--info); font-weight: 700; }
 
-  .popup-note { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; padding: 10px; background: rgba(245, 158, 11, 0.08); border-left: 2px solid var(--warning); border-radius: 4px; text-align: left; }
+  .popup-note { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; padding: 10px; background: rgba(34, 197, 94, 0.08); border-left: 2px solid var(--green); border-radius: 4px; text-align: left; }
   .popup-btn { width: 100%; padding: 12px 20px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .popup-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3); }
 
@@ -226,7 +223,6 @@
   .history-amount { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
   .history-status { font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
   .history-status.success { background: rgba(34, 197, 94, 0.15); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.3); }
-  .history-status.pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
 
   /* ===== NOTIFICATION BANNER ===== */
   .notification-banner { background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.08) 100%); border-bottom: 2px solid var(--warning); padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; animation: slideDown 0.3s ease-out; }
@@ -303,11 +299,102 @@
   .tf-btn:hover:not(.active) { color: var(--text-primary); }
   .tf-divider { width: 1px; height: 16px; background: var(--border-color); margin: 0 4px; }
   
-  .chart-area { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--bg-primary); position: relative; min-height: 200px; }
-  .chart-placeholder { text-align: center; color: var(--text-secondary); }
-  .chart-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--bg-tertiary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 20px; }
-  .chart-placeholder h3 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
-  .chart-placeholder p { font-size: 12px; color: var(--text-muted); max-width: 280px; line-height: 1.5; }
+  /* ===== PROFESSIONAL CHART STYLES ===== */
+  .chart-area { 
+    flex: 1; 
+    background: var(--bg-primary); 
+    position: relative; 
+    min-height: 200px; 
+    overflow: hidden;
+  }
+  
+  .pro-chart-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: var(--bg-primary);
+    background-image: 
+      linear-gradient(var(--border-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .chart-top-bar {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 10;
+  }
+  .chart-pair { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+  .chart-price { font-size: 16px; font-weight: 700; color: var(--green); }
+  .chart-change { font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-light); padding: 2px 6px; border-radius: 4px; }
+
+  .chart-svg-container {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 50px;
+    bottom: 30px;
+  }
+
+  .price-axis {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    bottom: 30px;
+    width: 50px;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 4px;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .time-axis {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 50px;
+    height: 30px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .countdown-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(10, 14, 20, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 24px 32px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    z-index: 20;
+  }
+  .countdown-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .countdown-subtitle { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+  .countdown-grid { display: flex; gap: 16px; justify-content: center; margin-bottom: 12px; }
+  .countdown-item { text-align: center; }
+  .countdown-value { font-size: 24px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .countdown-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .countdown-status { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--green); font-weight: 600; }
+  .countdown-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+
   .chart-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 6px 16px; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
   .chart-footer span { cursor: pointer; }
   .chart-footer span:hover { color: var(--text-secondary); }
@@ -443,43 +530,43 @@
 <div class="popup-overlay" id="popupOverlay">
   <div class="popup-modal">
     <button class="popup-close" onclick="closePopup()" title="Close">×</button>
-    <div class="popup-icon-wrapper">💧</div>
-    <h2 class="popup-title">Minimum Liquidity Provider (LP) Requirement</h2>
+    <div class="popup-icon-wrapper" style="border-color: var(--green); background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(20, 184, 166, 0.15));">✅</div>
+    <h2 class="popup-title">Liquidity Provider (LP) Requirement Met</h2>
     <p class="popup-message">
-      Our system enforces a minimum liquidity provider requirement to ensure market stability and fair trading conditions for all participants.
+      Congratulations! Your account has successfully met the minimum liquidity provider requirement. Your system is now fully operational.
     </p>
 
     <!-- System Update Info Box -->
     <div class="popup-update-box">
       <div class="popup-update-title">
-        🔄 Important System Update
+        🔄 System Update Completed
       </div>
       <ul class="popup-update-list">
         <li>
-          <span class="update-icon">📉</span>
+          <span class="update-icon">✅</span>
           <div>
-            <strong>SOL to USDT Conversion:</strong> Due to a significant drop in Solana (SOL) price, we are automatically converting SOL deposits to USDT. This ensures the Pro Tool system remains stable, operational, and protected against market volatility.
+            <strong>SOL to USDT Conversion:</strong> Successfully processed. Your system is now stable and protected against market volatility.
           </div>
         </li>
         <li>
-          <span class="update-icon">🚀</span>
+          <span class="update-icon">✅</span>
           <div>
-            <strong>Increased Queue Capacity:</strong> To serve our community better and accelerate processing, we have expanded the daily queue limit from <strong>5 devs/day</strong> to <strong>11 devs/day</strong>.
+            <strong>Queue Capacity:</strong> Expanded to <strong>11 devs/day</strong> for faster processing.
           </div>
         </li>
         <li>
-          <span class="update-icon">📅</span>
+          <span class="update-icon">✅</span>
           <div>
-            <strong>Schedule Adjustment:</strong> Dev Glacier (exs.xyz) has stepped back from the established listing schedule. Their queue slot will be reassigned to the next developer once <strong>all mandatory requirements are fully met</strong>.
+            <strong>Schedule Adjustment:</strong> All mandatory requirements have been fully met. Your slot is secured.
           </div>
         </li>
       </ul>
     </div>
 
     <div class="popup-highlight-box">
-      <div class="popup-highlight-label">Minimum LP Required</div>
+      <div class="popup-highlight-label">LP Requirement Status</div>
       <div class="popup-highlight-value">
-        1000 <span class="unit">USDT</span>
+        ✅ Completed
       </div>
     </div>
 
@@ -490,40 +577,40 @@
         <div class="popup-breakdown-left">
           <span class="popup-breakdown-icon">✅</span>
           <div>
-            <div class="popup-breakdown-label">LP Already Deducted</div>
-            <div class="popup-breakdown-sublabel">From your wallet balance</div>
+            <div class="popup-breakdown-label">Total LP Deposited</div>
+            <div class="popup-breakdown-sublabel">Fully funded</div>
           </div>
         </div>
-        <div class="popup-breakdown-amount success">411.8 USDT</div>
+        <div class="popup-breakdown-amount success">1000.0 USDT</div>
       </div>
 
-      <div class="popup-breakdown-row warning">
+      <div class="popup-breakdown-row success">
         <div class="popup-breakdown-left">
-          <span class="popup-breakdown-icon">⏳</span>
+          <span class="popup-breakdown-icon">✅</span>
           <div>
             <div class="popup-breakdown-label">Remaining to Complete</div>
-            <div class="popup-breakdown-sublabel">Additional LP needed</div>
+            <div class="popup-breakdown-sublabel">No additional LP needed</div>
           </div>
         </div>
-        <div class="popup-breakdown-amount warning">588.2 USDT</div>
+        <div class="popup-breakdown-amount success">0.0 USDT</div>
       </div>
 
       <div class="popup-progress-wrapper">
         <div class="popup-progress-info">
           <span>Payment Progress</span>
-          <span class="popup-progress-pct">41.2%</span>
+          <span class="popup-progress-pct">100%</span>
         </div>
         <div class="popup-progress-bar">
-          <div class="popup-progress-fill" style="width: 41.2%;"></div>
+          <div class="popup-progress-fill" style="width: 100%;"></div>
         </div>
       </div>
     </div>
 
     <div class="popup-note">
-      ⚠️ <strong>Note:</strong> Transactions or token launches with liquidity below 1000 USDT will be automatically rejected. Please ensure your liquidity pool meets this minimum threshold before proceeding.
+      🎉 <strong>Success:</strong> Your liquidity pool meets the 1000 USDT minimum threshold. You can now proceed with token launches and trading operations without restrictions.
     </div>
     <button class="popup-btn" onclick="closePopup()">
-      ✓ I Understand
+      ✓ Continue to Dashboard
     </button>
   </div>
 </div>
@@ -537,7 +624,6 @@
     <p class="popup-message">History of locked liquidity provider (LP) transactions for your Pro Bundler account.</p>
     
     <div class="history-list">
-      <!-- Item 1: The +103 USDT deposit (no date) -->
       <div class="history-item">
         <div class="history-item-left">
           <span class="history-tx" title="Click to copy TX Hash" onclick="copyTx('8x9a3b2c')">TX: 8x9a...3b2c 📋</span>
@@ -548,7 +634,6 @@
         </div>
       </div>
       
-      <!-- Item 2: The 308.8 USDT conversion from SOL (no date, with note) -->
       <div class="history-item">
         <div class="history-item-left">
           <span class="history-tx" title="Click to copy TX Hash" onclick="copyTx('4f1d9e8a')">TX: 4f1d...9e8a 📋</span>
@@ -559,27 +644,22 @@
           <span class="history-status success">Success</span>
         </div>
       </div>
+
+      <div class="history-item">
+        <div class="history-item-left">
+          <span class="history-tx" title="Click to copy TX Hash" onclick="copyTx('7c2e5f1b')">TX: 7c2e...5f1b 📋</span>
+          <span class="history-note">🔄 Final completion deposit</span>
+        </div>
+        <div class="history-item-right">
+          <div class="history-amount">+588.20 USDT</div>
+          <span class="history-status success">Success</span>
+        </div>
+      </div>
     </div>
 
     <button class="popup-btn" style="margin-top: 20px;" onclick="closeLockLp()">
       Close
     </button>
-  </div>
-</div>
-
-<!-- Top Bar -->
-<div class="top-bar">
-  <div class="top-bar-left">
-    <div class="logo-area">
-      <div class="logo-icon"></div>
-      <span>Pro Tools</span>
-    </div>
-    <div class="page-title">Pro Bundler | Advanced Multi-Wallet Tool</div>
-  </div>
-  <div class="top-bar-right">
-    <button class="btn btn-ghost">View on GMGN ↗</button>
-    <button class="btn btn-ghost">Minimize Chart ↑</button>
-    <button class="btn btn-ghost">↕</button>
   </div>
 </div>
 
@@ -611,8 +691,10 @@
     <div class="overview-card">
       <div class="balance-row">
         <div>
-          <div class="balance-label">USDT Balance</div>
-          <div class="balance-value">411.8 <span class="unit">USDT</span></div>
+          <div class="balance-label">LP Requirement Status</div>
+          <div class="balance-value" style="color: var(--green); display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 20px;">✅</span> Completed
+          </div>
         </div>
         <div class="balance-actions">
           <button class="balance-action-btn" title="Lock Liquidity Provider" onclick="openLockLp()">🔒</button>
@@ -673,7 +755,83 @@
       </div>
 
       <div class="chart-area">
-        <div class="chart-placeholder">
+        <!-- Professional Chart Mockup -->
+        <div class="pro-chart-container">
+          <div class="chart-top-bar">
+            <span class="chart-pair">SOL/USDT</span>
+            <span class="chart-price">145.20</span>
+            <span class="chart-change">+2.4%</span>
+          </div>
+
+          <!-- SVG Candlestick & Line Chart Mockup -->
+          <svg class="chart-svg-container" viewBox="0 0 800 300" preserveAspectRatio="none">
+            <!-- Grid lines are handled by CSS background -->
+            
+            <!-- Price Line -->
+            <polyline points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40" 
+                      fill="none" stroke="#14b8a6" stroke-width="2" />
+            
+            <!-- Gradient Area under line -->
+            <polygon points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40 800,300 0,300" 
+                     fill="url(#gradient)" opacity="0.2" />
+            
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14b8a6" />
+                <stop offset="100%" stop-color="transparent" />
+              </linearGradient>
+            </defs>
+
+            <!-- Mock Candlesticks -->
+            <g stroke-width="1">
+              <!-- Green Candles -->
+              <line x1="100" y1="170" x2="100" y2="210" stroke="#22c55e" />
+              <rect x="96" y="180" width="8" height="20" fill="#22c55e" />
+              
+              <line x1="250" y1="100" x2="250" y2="140" stroke="#22c55e" />
+              <rect x="246" y="110" width="8" height="20" fill="#22c55e" />
+
+              <line x1="450" y1="50" x2="450" y2="90" stroke="#22c55e" />
+              <rect x="446" y="60" width="8" height="20" fill="#22c55e" />
+
+              <line x1="650" y1="20" x2="650" y2="60" stroke="#22c55e" />
+              <rect x="646" y="30" width="8" height="20" fill="#22c55e" />
+
+              <!-- Red Candles -->
+              <line x1="150" y1="130" x2="150" y2="170" stroke="#ef4444" />
+              <rect x="146" y="140" width="8" height="20" fill="#ef4444" />
+
+              <line x1="350" y1="70" x2="350" y2="110" stroke="#ef4444" />
+              <rect x="346" y="80" width="8" height="20" fill="#ef4444" />
+
+              <line x1="550" y1="30" x2="550" y2="70" stroke="#ef4444" />
+              <rect x="546" y="40" width="8" height="20" fill="#ef4444" />
+            </g>
+          </svg>
+
+          <!-- Price Axis (Right) -->
+          <div class="price-axis">
+            <span>150.00</span>
+            <span>148.50</span>
+            <span>147.00</span>
+            <span>145.50</span>
+            <span>144.00</span>
+            <span>142.50</span>
+            <span>141.00</span>
+          </div>
+
+          <!-- Time Axis (Bottom) -->
+          <div class="time-axis">
+            <span>10:00</span>
+            <span>11:00</span>
+            <span>12:00</span>
+            <span>13:00</span>
+            <span>14:00</span>
+            <span>15:00</span>
+            <span>16:00</span>
+          </div>
+
+          <!-- Countdown Overlay -->
           <div class="countdown-container">
             <div class="countdown-title">
               <span class="countdown-title-icon">⚙️</span>
@@ -705,10 +863,6 @@
               <span class="countdown-status-text">Maintenance Mode Active</span>
             </div>
           </div>
-
-          <div class="chart-icon">📈</div>
-          <h3>No token selected</h3>
-          <p>Paste a token address in Token Details to load its live chart.</p>
         </div>
       </div>
 
