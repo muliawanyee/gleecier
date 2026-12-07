@@ -194,13 +194,16 @@
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    padding: 6px 0;
+    padding: 8px;
     font-size: 11px;
     color: var(--text-primary);
     line-height: 1.5;
     border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 6px;
+    transition: background 0.15s;
   }
-  .popup-update-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .popup-update-list li:last-child { border-bottom: none; padding-bottom: 8px; }
+  .popup-update-list li:hover { background: rgba(255, 255, 255, 0.03); }
   .popup-update-list li .update-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
   .popup-update-list li strong { color: var(--info); font-weight: 700; }
 
@@ -539,7 +542,7 @@
     <!-- System Update Info Box -->
     <div class="popup-update-box">
       <div class="popup-update-title">
-        🔄 System Update Completed
+        🔄 System Update & Jadwal Listing
       </div>
       <ul class="popup-update-list">
         <li>
@@ -554,10 +557,10 @@
             <strong>Queue Capacity:</strong> Expanded to <strong>11 devs/day</strong> for faster processing.
           </div>
         </li>
-        <li>
-          <span class="update-icon">✅</span>
+        <li style="background: rgba(20, 184, 166, 0.08); border: 1px solid rgba(20, 184, 166, 0.25);">
+          <span class="update-icon">📅</span>
           <div>
-            <strong>Schedule Adjustment:</strong> All mandatory requirements have been fully met. Your slot is secured.
+            <strong style="color: var(--accent);">Jadwal Listing Minggu Ke-2:</strong> Slot / kuota listing minggu ke-2 sudah terjadwal. Selanjutnya, pantau terus <strong style="color: var(--text-primary);">ProTool Dev</strong> Anda untuk informasi dan instruksi lebih lanjut.
           </div>
         </li>
       </ul>
@@ -765,13 +768,9 @@
 
           <!-- SVG Candlestick & Line Chart Mockup -->
           <svg class="chart-svg-container" viewBox="0 0 800 300" preserveAspectRatio="none">
-            <!-- Grid lines are handled by CSS background -->
-            
-            <!-- Price Line -->
             <polyline points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40" 
                       fill="none" stroke="#14b8a6" stroke-width="2" />
             
-            <!-- Gradient Area under line -->
             <polygon points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40 800,300 0,300" 
                      fill="url(#gradient)" opacity="0.2" />
             
@@ -782,9 +781,7 @@
               </linearGradient>
             </defs>
 
-            <!-- Mock Candlesticks -->
             <g stroke-width="1">
-              <!-- Green Candles -->
               <line x1="100" y1="170" x2="100" y2="210" stroke="#22c55e" />
               <rect x="96" y="180" width="8" height="20" fill="#22c55e" />
               
@@ -797,7 +794,6 @@
               <line x1="650" y1="20" x2="650" y2="60" stroke="#22c55e" />
               <rect x="646" y="30" width="8" height="20" fill="#22c55e" />
 
-              <!-- Red Candles -->
               <line x1="150" y1="130" x2="150" y2="170" stroke="#ef4444" />
               <rect x="146" y="140" width="8" height="20" fill="#ef4444" />
 
@@ -809,7 +805,6 @@
             </g>
           </svg>
 
-          <!-- Price Axis (Right) -->
           <div class="price-axis">
             <span>150.00</span>
             <span>148.50</span>
@@ -820,7 +815,6 @@
             <span>141.00</span>
           </div>
 
-          <!-- Time Axis (Bottom) -->
           <div class="time-axis">
             <span>10:00</span>
             <span>11:00</span>
@@ -1130,7 +1124,6 @@
     if (e.target === this) closePopup();
   });
 
-  // ===== LOCK LIQUIDITY PROVIDER FUNCTIONS =====
   function openLockLp() {
     const overlay = document.getElementById('lockLpOverlay');
     overlay.style.display = 'flex';
@@ -1155,7 +1148,6 @@
       console.error('Failed to copy: ', err);
     });
   }
-  // =====================================
 
   function closeNotification() {
     const banner = document.getElementById('notificationBanner');
