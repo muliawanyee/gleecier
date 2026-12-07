@@ -47,89 +47,47 @@
     font-size: 13px;
   }
 
-  /* ===== POPUP MODAL STYLES ===== */
   .popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    animation: fadeIn 0.3s ease-out;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; animation: fadeIn 0.3s ease-out;
   }
-
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .popup-overlay.closing { animation: fadeOut 0.3s ease-out forwards; }
   @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 
   .popup-modal {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    padding: 32px 28px 24px;
-    max-width: 480px;
-    width: 90%;
-    position: relative;
-    text-align: center;
+    background: var(--bg-tertiary); border: 1px solid var(--border-light);
+    border-radius: 16px; padding: 32px 28px 24px; max-width: 480px; width: 90%;
+    position: relative; text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(20, 184, 166, 0.2);
     animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    max-height: 90vh;
-    overflow-y: auto;
+    max-height: 90vh; overflow-y: auto;
   }
-
   @keyframes popIn {
     from { opacity: 0; transform: scale(0.85) translateY(20px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
-
   .popup-modal::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, var(--accent), #0ea5e9, var(--accent));
     border-radius: 16px 16px 0 0;
   }
-
   .popup-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--bg-hover);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-    line-height: 1;
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--bg-hover); border: 1px solid var(--border-color);
+    color: var(--text-secondary); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; line-height: 1;
   }
   .popup-close:hover { background: var(--danger); border-color: var(--danger); color: #fff; transform: rotate(90deg); }
 
   .popup-icon-wrapper {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
+    width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
     background: linear-gradient(135deg, rgba(153, 69, 255, 0.15), rgba(20, 241, 149, 0.15));
-    border: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 36px;
-    animation: iconPulse 2s ease-in-out infinite;
+    border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center;
+    font-size: 36px; animation: iconPulse 2s ease-in-out infinite;
   }
   @keyframes iconPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); }
@@ -141,10 +99,7 @@
 
   .popup-highlight-box {
     background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(20, 184, 166, 0.12));
-    border: 1px solid var(--green);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
+    border: 1px solid var(--green); border-radius: 12px; padding: 16px; margin-bottom: 20px;
   }
   .popup-highlight-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
   .popup-highlight-value { font-size: 32px; font-weight: 800; color: var(--green); display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -170,37 +125,13 @@
   .popup-progress-fill::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: progressShine 2s infinite; }
   @keyframes progressShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  .popup-update-box {
-    background: var(--info-light);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 20px;
-    text-align: left;
-  }
-  .popup-update-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--info);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
+  .popup-update-box { background: var(--info-light); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 10px; padding: 14px; margin-bottom: 20px; text-align: left; }
+  .popup-update-title { font-size: 12px; font-weight: 700; color: var(--info); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .popup-update-list { list-style: none; padding: 0; margin: 0; }
   .popup-update-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 8px;
-    font-size: 11px;
-    color: var(--text-primary);
-    line-height: 1.5;
-    border-bottom: 1px solid rgba(59, 130, 246, 0.15);
-    border-radius: 6px;
-    transition: background 0.15s;
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px; font-size: 11px;
+    color: var(--text-primary); line-height: 1.5; border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 6px; transition: background 0.15s;
   }
   .popup-update-list li:last-child { border-bottom: none; padding-bottom: 8px; }
   .popup-update-list li:hover { background: rgba(255, 255, 255, 0.03); }
@@ -211,14 +142,12 @@
   .popup-btn { width: 100%; padding: 12px 20px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .popup-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3); }
 
-  /* ===== LOCK LP HISTORY STYLES ===== */
   .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
   .history-list::-webkit-scrollbar { width: 4px; }
   .history-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
   .history-item { display: flex; align-items: center; justify-content: space-between; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; transition: all 0.15s; }
   .history-item:hover { border-color: var(--border-light); background: var(--bg-hover); }
   .history-item-left { display: flex; flex-direction: column; gap: 4px; flex: 1; text-align: left; }
-  .history-date { font-size: 11px; color: var(--text-muted); font-weight: 500; }
   .history-tx { font-size: 11px; color: var(--text-secondary); font-family: 'Courier New', monospace; cursor: pointer; display: flex; align-items: center; gap: 4px; }
   .history-tx:hover { color: var(--accent); }
   .history-note { font-size: 10px; color: var(--info); font-weight: 600; display: flex; align-items: center; gap: 4px; margin-top: 2px; padding: 3px 8px; background: var(--info-light); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 4px; width: fit-content; }
@@ -227,7 +156,6 @@
   .history-status { font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
   .history-status.success { background: rgba(34, 197, 94, 0.15); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.3); }
 
-  /* ===== NOTIFICATION BANNER ===== */
   .notification-banner { background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.08) 100%); border-bottom: 2px solid var(--warning); padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; animation: slideDown 0.3s ease-out; }
   @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   .notification-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--warning), #fbbf24, var(--warning)); animation: shimmer 2s infinite; }
@@ -240,7 +168,6 @@
   .notification-close { background: transparent; border: 1px solid var(--border-light); border-radius: 4px; color: var(--text-secondary); cursor: pointer; padding: 4px 8px; font-size: 16px; line-height: 1; transition: all 0.15s; }
   .notification-close:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--text-secondary); }
 
-  /* ===== BUTTONS ===== */
   .btn { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
   .btn:hover { background: var(--bg-hover); border-color: var(--border-light); }
   .btn-accent { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
@@ -252,7 +179,6 @@
   .btn-ghost { background: transparent; border: none; color: var(--text-secondary); }
   .btn-ghost:hover { color: var(--text-primary); background: var(--bg-tertiary); }
 
-  /* ===== MAIN LAYOUT ===== */
   .main-layout { display: grid; grid-template-columns: 260px 1fr 380px; height: calc(100vh - 48px - 44px); }
   .sidebar-left { background: var(--bg-secondary); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 16px; }
   .sidebar-left::-webkit-scrollbar { width: 4px; }
@@ -289,7 +215,6 @@
   .icon-btn { width: 24px; height: 24px; border-radius: 4px; background: transparent; border: none; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
   .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
-  /* ===== CENTER AREA ===== */
   .center-area { display: flex; flex-direction: column; overflow: hidden; }
   .market-section { flex: 1; border-bottom: 1px solid var(--border-color); display: flex; flex-direction: column; min-height: 0; }
   .section-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary); }
@@ -302,93 +227,16 @@
   .tf-btn:hover:not(.active) { color: var(--text-primary); }
   .tf-divider { width: 1px; height: 16px; background: var(--border-color); margin: 0 4px; }
   
-  /* ===== PROFESSIONAL CHART STYLES ===== */
-  .chart-area { 
-    flex: 1; 
-    background: var(--bg-primary); 
-    position: relative; 
-    min-height: 200px; 
-    overflow: hidden;
-  }
-  
-  .pro-chart-container {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    background-color: var(--bg-primary);
-    background-image: 
-      linear-gradient(var(--border-color) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .chart-top-bar {
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    z-index: 10;
-  }
+  .chart-area { flex: 1; background: var(--bg-primary); position: relative; min-height: 200px; overflow: hidden; }
+  .pro-chart-container { width: 100%; height: 100%; position: relative; background-color: var(--bg-primary); background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px); background-size: 40px 40px; }
+  .chart-top-bar { position: absolute; top: 12px; left: 16px; display: flex; align-items: center; gap: 16px; z-index: 10; }
   .chart-pair { font-size: 16px; font-weight: 700; color: var(--text-primary); }
   .chart-price { font-size: 16px; font-weight: 700; color: var(--green); }
   .chart-change { font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-light); padding: 2px 6px; border-radius: 4px; }
-
-  .chart-svg-container {
-    position: absolute;
-    top: 50px;
-    left: 0;
-    right: 50px;
-    bottom: 30px;
-  }
-
-  .price-axis {
-    position: absolute;
-    right: 0;
-    top: 50px;
-    bottom: 30px;
-    width: 50px;
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 8px 4px;
-    font-size: 10px;
-    color: var(--text-muted);
-    text-align: right;
-  }
-
-  .time-axis {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 50px;
-    height: 30px;
-    background: var(--bg-secondary);
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 16px;
-    font-size: 10px;
-    color: var(--text-muted);
-  }
-
-  .countdown-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    background: rgba(10, 14, 20, 0.85);
-    backdrop-filter: blur(8px);
-    padding: 24px 32px;
-    border-radius: 12px;
-    border: 1px solid var(--border-light);
-    z-index: 20;
-  }
+  .chart-svg-container { position: absolute; top: 50px; left: 0; right: 50px; bottom: 30px; }
+  .price-axis { position: absolute; right: 0; top: 50px; bottom: 30px; width: 50px; background: var(--bg-secondary); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; padding: 8px 4px; font-size: 10px; color: var(--text-muted); text-align: right; }
+  .time-axis { position: absolute; bottom: 0; left: 0; right: 50px; height: 30px; background: var(--bg-secondary); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 10px; color: var(--text-muted); }
+  .countdown-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; background: rgba(10, 14, 20, 0.85); backdrop-filter: blur(8px); padding: 24px 32px; border-radius: 12px; border: 1px solid var(--border-light); z-index: 20; }
   .countdown-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .countdown-subtitle { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
   .countdown-grid { display: flex; gap: 16px; justify-content: center; margin-bottom: 12px; }
@@ -397,13 +245,11 @@
   .countdown-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
   .countdown-status { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--green); font-weight: 600; }
   .countdown-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
-
   .chart-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 6px 16px; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
   .chart-footer span { cursor: pointer; }
   .chart-footer span:hover { color: var(--text-secondary); }
   .chart-footer .active-link { color: var(--accent); }
 
-  /* ===== WALLETS SECTION ===== */
   .wallets-section { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--bg-secondary); }
   .wallets-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
   .wallets-header-left { display: flex; align-items: center; gap: 10px; }
@@ -418,7 +264,6 @@
   .wallets-empty h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
   .wallets-empty p { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
 
-  /* ===== RIGHT PANEL ===== */
   .sidebar-right { background: var(--bg-primary); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; overflow-y: auto; }
   .sidebar-right::-webkit-scrollbar { width: 4px; }
   .sidebar-right::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
@@ -431,7 +276,6 @@
   .panel-section { display: none; }
   .panel-section.active { display: block; }
 
-  /* ===== TRADE PANEL ===== */
   .trade-panel { background: var(--bg-primary); }
   .trade-section-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
   .wallets-selected-badge { font-size: 11px; padding: 4px 10px; border-radius: 12px; background: rgba(34, 197, 94, 0.15); color: var(--green); border: 1px solid var(--green-dark); font-weight: 600; }
@@ -456,7 +300,6 @@
   .drag-handle-dots span { width: 4px; height: 4px; background: var(--text-muted); border-radius: 1px; }
   .dump-btn { width: 100%; padding: 12px; background: rgba(34, 197, 94, 0.15); border: 1px solid var(--green-dark); border-radius: 8px; color: var(--green); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 12px; transition: all 0.15s; }
   .dump-btn:hover { background: rgba(34, 197, 94, 0.25); }
-
   .trades-log-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .trades-log-title { font-size: 17px; font-weight: 700; }
   .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
@@ -469,7 +312,6 @@
   .log-table th:hover { color: var(--text-primary); }
   .log-empty { text-align: center; padding: 24px 12px; font-size: 12px; color: var(--text-muted); }
 
-  /* ===== LAUNCH PANEL ===== */
   .step-indicator { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 12px; color: var(--text-muted); }
   .step { display: flex; align-items: center; gap: 4px; }
   .step-num { width: 18px; height: 18px; border-radius: 50%; background: var(--bg-tertiary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
@@ -497,7 +339,6 @@
   .next-btn { width: 100%; padding: 12px; background: var(--accent); color: #000; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; transition: background 0.15s; }
   .next-btn:hover { background: var(--accent-hover); }
 
-  /* ===== BOTTOM BAR ===== */
   .bottom-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--bg-secondary); border-top: 1px solid var(--border-color); height: 44px; font-size: 12px; }
   .bottom-bar-left { display: flex; align-items: center; gap: 16px; }
   .bottom-bar-right { display: flex; align-items: center; gap: 16px; }
@@ -542,7 +383,7 @@
     <!-- System Update Info Box -->
     <div class="popup-update-box">
       <div class="popup-update-title">
-        🔄 System Update & Jadwal Listing
+        🔄 System Update & Listing Schedule
       </div>
       <ul class="popup-update-list">
         <li>
@@ -560,7 +401,7 @@
         <li style="background: rgba(20, 184, 166, 0.08); border: 1px solid rgba(20, 184, 166, 0.25);">
           <span class="update-icon">📅</span>
           <div>
-            <strong style="color: var(--accent);">Jadwal Listing Minggu Ke-2:</strong> Slot / kuota listing minggu ke-2 sudah terjadwal. Selanjutnya, pantau terus <strong style="color: var(--text-primary);">ProTool Dev</strong> Anda untuk informasi dan instruksi lebih lanjut.
+            <strong style="color: var(--accent);">Week 2 Listing Schedule:</strong> The slot/quota for Week 2 listing is now scheduled. Please continue to monitor your <strong style="color: var(--text-primary);">ProTool Dev</strong> for further updates and instructions.
           </div>
         </li>
       </ul>
@@ -575,7 +416,6 @@
 
     <div class="popup-breakdown">
       <div class="popup-breakdown-title">💰 LP Payment Breakdown</div>
-
       <div class="popup-breakdown-row success">
         <div class="popup-breakdown-left">
           <span class="popup-breakdown-icon">✅</span>
@@ -586,7 +426,6 @@
         </div>
         <div class="popup-breakdown-amount success">1000.0 USDT</div>
       </div>
-
       <div class="popup-breakdown-row success">
         <div class="popup-breakdown-left">
           <span class="popup-breakdown-icon">✅</span>
@@ -597,7 +436,6 @@
         </div>
         <div class="popup-breakdown-amount success">0.0 USDT</div>
       </div>
-
       <div class="popup-progress-wrapper">
         <div class="popup-progress-info">
           <span>Payment Progress</span>
@@ -625,7 +463,6 @@
     <div class="popup-icon-wrapper" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(20, 184, 166, 0.15)); border-color: var(--green);">🔒</div>
     <h2 class="popup-title">Lock Liquidity Provider</h2>
     <p class="popup-message">History of locked liquidity provider (LP) transactions for your Pro Bundler account.</p>
-    
     <div class="history-list">
       <div class="history-item">
         <div class="history-item-left">
@@ -636,7 +473,6 @@
           <span class="history-status success">Success</span>
         </div>
       </div>
-      
       <div class="history-item">
         <div class="history-item-left">
           <span class="history-tx" title="Click to copy TX Hash" onclick="copyTx('4f1d9e8a')">TX: 4f1d...9e8a 📋</span>
@@ -647,7 +483,6 @@
           <span class="history-status success">Success</span>
         </div>
       </div>
-
       <div class="history-item">
         <div class="history-item-left">
           <span class="history-tx" title="Click to copy TX Hash" onclick="copyTx('7c2e5f1b')">TX: 7c2e...5f1b 📋</span>
@@ -659,10 +494,7 @@
         </div>
       </div>
     </div>
-
-    <button class="popup-btn" style="margin-top: 20px;" onclick="closeLockLp()">
-      Close
-    </button>
+    <button class="popup-btn" style="margin-top: 20px;" onclick="closeLockLp()">Close</button>
   </div>
 </div>
 
@@ -671,25 +503,19 @@
   <div class="notification-icon">⚠️</div>
   <div class="notification-content">
     <div class="notification-title">System Under Developer Monitoring</div>
-    <div class="notification-message">
-      Please comply with all regulations. Queue system will open next month. Terms and conditions apply.
-    </div>
+    <div class="notification-message">Please comply with all regulations. Queue system will open next month. Terms and conditions apply.</div>
   </div>
   <button class="notification-close" onclick="closeNotification()" title="Close notification">×</button>
 </div>
 
 <!-- Main Layout -->
 <div class="main-layout">
-
   <!-- Left Sidebar -->
   <aside class="sidebar-left">
     <div class="pro-mode">
-      <div class="pro-mode-label">
-        Pro Mode <span class="pro-badge">PRO</span>
-      </div>
+      <div class="pro-mode-label">Pro Mode <span class="pro-badge">PRO</span></div>
       <div class="toggle-switch" id="proToggle" onclick="this.classList.toggle('off')"></div>
     </div>
-
     <div class="section-title">Overview</div>
     <div class="overview-card">
       <div class="balance-row">
@@ -703,22 +529,12 @@
           <button class="balance-action-btn" title="Lock Liquidity Provider" onclick="openLockLp()">🔒</button>
         </div>
       </div>
-      <button class="btn btn-ghost" style="width: 100%; justify-content: center; margin-top: 8px; font-size: 11px; padding: 6px;" onclick="openLockLp()">
-        View Lock Liquidity Provider
-      </button>
+      <button class="btn btn-ghost" style="width: 100%; justify-content: center; margin-top: 8px; font-size: 11px; padding: 6px;" onclick="openLockLp()">View Lock Liquidity Provider</button>
     </div>
-
     <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Tokens</div>
-        <div class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Wallets</div>
-        <div class="stat-value">0 <span class="stat-icon">💳</span></div>
-      </div>
+      <div class="stat-card"><div class="stat-label">Tokens</div><div class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">Wallets</div><div class="stat-value">0 <span class="stat-icon">💳</span></div></div>
     </div>
-
     <div class="select-token-section">
       <div class="section-title">Select Token</div>
       <div class="token-input-group">
@@ -731,8 +547,6 @@
 
   <!-- Center Area -->
   <main class="center-area">
-
-    <!-- Market / Chart Section -->
     <div class="market-section">
       <div class="section-header">
         <div class="section-header-left">
@@ -745,169 +559,66 @@
           <button class="btn btn-ghost">↕</button>
         </div>
       </div>
-
       <div class="timeframe-bar">
-        <button class="tf-btn active">1m</button>
-        <button class="tf-btn">15m</button>
-        <button class="tf-btn">1h</button>
-        <button class="tf-btn">D</button>
-        <div class="tf-divider"></div>
-        <button class="tf-btn"></button>
-        <button class="tf-btn">📈</button>
-        <button class="tf-btn">📉</button>
+        <button class="tf-btn active">1m</button><button class="tf-btn">15m</button><button class="tf-btn">1h</button><button class="tf-btn">D</button>
+        <div class="tf-divider"></div><button class="tf-btn"></button><button class="tf-btn">📈</button><button class="tf-btn">📉</button>
       </div>
-
       <div class="chart-area">
-        <!-- Professional Chart Mockup -->
         <div class="pro-chart-container">
           <div class="chart-top-bar">
-            <span class="chart-pair">SOL/USDT</span>
-            <span class="chart-price">145.20</span>
-            <span class="chart-change">+2.4%</span>
+            <span class="chart-pair">SOL/USDT</span><span class="chart-price">145.20</span><span class="chart-change">+2.4%</span>
           </div>
-
-          <!-- SVG Candlestick & Line Chart Mockup -->
           <svg class="chart-svg-container" viewBox="0 0 800 300" preserveAspectRatio="none">
-            <polyline points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40" 
-                      fill="none" stroke="#14b8a6" stroke-width="2" />
-            
-            <polygon points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40 800,300 0,300" 
-                     fill="url(#gradient)" opacity="0.2" />
-            
-            <defs>
-              <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#14b8a6" />
-                <stop offset="100%" stop-color="transparent" />
-              </linearGradient>
-            </defs>
-
+            <polyline points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40" fill="none" stroke="#14b8a6" stroke-width="2" />
+            <polygon points="0,200 50,180 100,190 150,150 200,160 250,120 300,130 350,90 400,100 450,70 500,80 550,50 600,60 650,40 700,50 750,30 800,40 800,300 0,300" fill="url(#gradient)" opacity="0.2" />
+            <defs><linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14b8a6" /><stop offset="100%" stop-color="transparent" /></linearGradient></defs>
             <g stroke-width="1">
-              <line x1="100" y1="170" x2="100" y2="210" stroke="#22c55e" />
-              <rect x="96" y="180" width="8" height="20" fill="#22c55e" />
-              
-              <line x1="250" y1="100" x2="250" y2="140" stroke="#22c55e" />
-              <rect x="246" y="110" width="8" height="20" fill="#22c55e" />
-
-              <line x1="450" y1="50" x2="450" y2="90" stroke="#22c55e" />
-              <rect x="446" y="60" width="8" height="20" fill="#22c55e" />
-
-              <line x1="650" y1="20" x2="650" y2="60" stroke="#22c55e" />
-              <rect x="646" y="30" width="8" height="20" fill="#22c55e" />
-
-              <line x1="150" y1="130" x2="150" y2="170" stroke="#ef4444" />
-              <rect x="146" y="140" width="8" height="20" fill="#ef4444" />
-
-              <line x1="350" y1="70" x2="350" y2="110" stroke="#ef4444" />
-              <rect x="346" y="80" width="8" height="20" fill="#ef4444" />
-
-              <line x1="550" y1="30" x2="550" y2="70" stroke="#ef4444" />
-              <rect x="546" y="40" width="8" height="20" fill="#ef4444" />
+              <line x1="100" y1="170" x2="100" y2="210" stroke="#22c55e" /><rect x="96" y="180" width="8" height="20" fill="#22c55e" />
+              <line x1="250" y1="100" x2="250" y2="140" stroke="#22c55e" /><rect x="246" y="110" width="8" height="20" fill="#22c55e" />
+              <line x1="450" y1="50" x2="450" y2="90" stroke="#22c55e" /><rect x="446" y="60" width="8" height="20" fill="#22c55e" />
+              <line x1="650" y1="20" x2="650" y2="60" stroke="#22c55e" /><rect x="646" y="30" width="8" height="20" fill="#22c55e" />
+              <line x1="150" y1="130" x2="150" y2="170" stroke="#ef4444" /><rect x="146" y="140" width="8" height="20" fill="#ef4444" />
+              <line x1="350" y1="70" x2="350" y2="110" stroke="#ef4444" /><rect x="346" y="80" width="8" height="20" fill="#ef4444" />
+              <line x1="550" y1="30" x2="550" y2="70" stroke="#ef4444" /><rect x="546" y="40" width="8" height="20" fill="#ef4444" />
             </g>
           </svg>
-
-          <div class="price-axis">
-            <span>150.00</span>
-            <span>148.50</span>
-            <span>147.00</span>
-            <span>145.50</span>
-            <span>144.00</span>
-            <span>142.50</span>
-            <span>141.00</span>
-          </div>
-
-          <div class="time-axis">
-            <span>10:00</span>
-            <span>11:00</span>
-            <span>12:00</span>
-            <span>13:00</span>
-            <span>14:00</span>
-            <span>15:00</span>
-            <span>16:00</span>
-          </div>
-
-          <!-- Countdown Overlay -->
+          <div class="price-axis"><span>150.00</span><span>148.50</span><span>147.00</span><span>145.50</span><span>144.00</span><span>142.50</span><span>141.00</span></div>
+          <div class="time-axis"><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span></div>
           <div class="countdown-container">
-            <div class="countdown-title">
-              <span class="countdown-title-icon">⚙️</span>
-              System Update in Progress
-            </div>
-            <div class="countdown-subtitle">
-              Our system is currently being updated. Please wait while we improve your experience.
-            </div>
+            <div class="countdown-title"><span class="countdown-title-icon">⚙️</span> System Update in Progress</div>
+            <div class="countdown-subtitle">Our system is currently being updated. Please wait while we improve your experience.</div>
             <div class="countdown-grid">
-              <div class="countdown-item">
-                <div class="countdown-value">00</div>
-                <div class="countdown-label">Days</div>
-              </div>
-              <div class="countdown-item">
-                <div class="countdown-value">00</div>
-                <div class="countdown-label">Hours</div>
-              </div>
-              <div class="countdown-item">
-                <div class="countdown-value">00</div>
-                <div class="countdown-label">Minutes</div>
-              </div>
-              <div class="countdown-item">
-                <div class="countdown-value">00</div>
-                <div class="countdown-label">Seconds</div>
-              </div>
+              <div class="countdown-item"><div class="countdown-value">00</div><div class="countdown-label">Days</div></div>
+              <div class="countdown-item"><div class="countdown-value">00</div><div class="countdown-label">Hours</div></div>
+              <div class="countdown-item"><div class="countdown-value">00</div><div class="countdown-label">Minutes</div></div>
+              <div class="countdown-item"><div class="countdown-value">00</div><div class="countdown-label">Seconds</div></div>
             </div>
-            <div class="countdown-status">
-              <span class="countdown-status-dot"></span>
-              <span class="countdown-status-text">Maintenance Mode Active</span>
-            </div>
+            <div class="countdown-status"><span class="countdown-status-dot"></span><span class="countdown-status-text">Maintenance Mode Active</span></div>
           </div>
         </div>
       </div>
-
-      <div class="chart-footer">
-        <span>01:04:24 (UTC)</span>
-        <span>%</span>
-        <span>log</span>
-        <span class="active-link">auto</span>
-      </div>
+      <div class="chart-footer"><span>01:04:24 (UTC)</span><span>%</span><span>log</span><span class="active-link">auto</span></div>
     </div>
 
-    <!-- Wallets Section -->
     <div class="wallets-section">
       <div class="wallets-header">
         <div class="wallets-header-left">
           <div class="wallets-header-title">Wallets</div>
-          <button class="btn btn-outline">+ New</button>
-          <button class="btn">💧 Drain USDT</button>
-          <button class="btn">⇄ Migrate</button>
-          <button class="btn">✂ Split</button>
+          <button class="btn btn-outline">+ New</button><button class="btn">💧 Drain USDT</button><button class="btn">⇄ Migrate</button><button class="btn">✂ Split</button>
         </div>
         <div class="wallets-header-right">
-          <button class="btn btn-danger">Delete 🗑</button>
-          <button class="btn">Save Selected PKs 🔑</button>
+          <button class="btn btn-danger">Delete 🗑</button><button class="btn">Save Selected PKs 🔑</button>
         </div>
       </div>
-
       <div class="wallets-table-wrapper">
         <table class="wallets-table">
-          <thead>
-            <tr>
-              <th style="width:30px;"><div class="checkbox"></div></th>
-              <th>Wallet ↑</th>
-              <th>USDT Balance ⇅</th>
-              <th>Tokens ⇅</th>
-              <th>% Of Supply ⇅</th>
-              <th>Profit</th>
-              <th>TX Amount ⇅</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="width:30px;"><div class="checkbox"></div></th><th>Wallet ↑</th><th>USDT Balance ⇅</th><th>Tokens ⇅</th><th>% Of Supply ⇅</th><th>Profit</th><th>TX Amount ⇅</th></tr></thead>
         </table>
-
         <div class="wallets-empty">
-          <div class="wallets-empty-icon">💳</div>
-          <h3>No wallets found yet</h3>
-          <p>Create your first wallet to get started.</p>
-          <button class="btn btn-outline">+ New Wallet</button>
+          <div class="wallets-empty-icon">💳</div><h3>No wallets found yet</h3><p>Create your first wallet to get started.</p><button class="btn btn-outline">+ New Wallet</button>
         </div>
       </div>
     </div>
-
   </main>
 
   <!-- Right Panel -->
@@ -916,159 +627,76 @@
       <button class="launch-tab active-trade" id="tabTrade" onclick="switchPanel('trade')">📈 Trade</button>
       <button class="launch-tab" id="tabLaunch" onclick="switchPanel('launch')">🚀 Launch</button>
     </div>
-
     <div class="panel-section active trade-panel" id="panelTrade">
       <div class="launch-content">
-        <div class="trade-section-title">
-          Bundle Buy / Sell
-          <span class="wallets-selected-badge">0/0 Wallets Selected</span>
-        </div>
-
+        <div class="trade-section-title">Bundle Buy / Sell <span class="wallets-selected-badge">0/0 Wallets Selected</span></div>
         <div class="buy-sell-toggle">
           <button class="buy-sell-btn active-buy" id="btnBuy" onclick="switchBuySell('buy')">Bundle Buy</button>
           <button class="buy-sell-btn" id="btnSell" onclick="switchBuySell('sell')">Bundle Sell</button>
         </div>
-
         <div class="trade-grid-2">
-          <div class="trade-card">
-            <div class="trade-card-label">TX count</div>
-            <div class="trade-card-value" id="txCount">0</div>
-          </div>
-          <div class="trade-card">
-            <div class="trade-card-label">Total buy amount</div>
-            <div class="trade-card-value" id="totalBuy">0.00 USDT</div>
-          </div>
+          <div class="trade-card"><div class="trade-card-label">TX count</div><div class="trade-card-value" id="txCount">0</div></div>
+          <div class="trade-card"><div class="trade-card-label">Total buy amount</div><div class="trade-card-value" id="totalBuy">0.00 USDT</div></div>
         </div>
-
         <div class="tx-delay-row">
           <button class="tx-delay-btn" onclick="adjustDelay(-1)">−</button>
           <div class="tx-delay-center">TX Delay (Blocks)</div>
           <button class="tx-delay-btn" onclick="adjustDelay(1)">+</button>
         </div>
-
         <div class="trade-grid-2">
-          <div class="trade-card">
-            <div class="trade-card-label">Estimated Interval</div>
-            <div class="trade-card-value" id="estInterval">0.0s <span style="font-size:12px;color:var(--text-secondary);font-weight:500;">(between txs)</span></div>
-          </div>
-          <div class="trade-card">
-            <div class="trade-card-label">Estimated Time</div>
-            <div class="trade-card-value" id="estTime">0.0s <span style="font-size:12px;color:var(--text-secondary);font-weight:500;">(total)</span></div>
-          </div>
+          <div class="trade-card"><div class="trade-card-label">Estimated Interval</div><div class="trade-card-value" id="estInterval">0.0s <span style="font-size:12px;color:var(--text-secondary);font-weight:500;">(between txs)</span></div></div>
+          <div class="trade-card"><div class="trade-card-label">Estimated Time</div><div class="trade-card-value" id="estTime">0.0s <span style="font-size:12px;color:var(--text-secondary);font-weight:500;">(total)</span></div></div>
         </div>
-
-        <div class="progress-bar-container">
-          <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
-
-        <div class="drag-handle">
-          <div class="drag-handle-dots">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="drag-handle"><div class="drag-handle-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
         <div class="trade-section-title" style="margin-top:8px;">Dump It</div>
         <div class="trade-grid-2">
-          <div class="trade-card">
-            <div class="trade-card-label">Tokens To Sell</div>
-            <div class="trade-card-value" id="tokensToSell">0</div>
-          </div>
-          <div class="trade-card">
-            <div class="trade-card-label">USDT Amount to Receive</div>
-            <div class="trade-card-value" id="solToReceive">0.00 USDT</div>
-          </div>
+          <div class="trade-card"><div class="trade-card-label">Tokens To Sell</div><div class="trade-card-value" id="tokensToSell">0</div></div>
+          <div class="trade-card"><div class="trade-card-label">USDT Amount to Receive</div><div class="trade-card-value" id="solToReceive">0.00 USDT</div></div>
         </div>
-        <div class="trade-card" style="margin-bottom:0;">
-          <div class="trade-card-label">Play Profit</div>
-          <div class="trade-card-value green" id="playProfit">+0.00 USDT</div>
-        </div>
+        <div class="trade-card" style="margin-bottom:0;"><div class="trade-card-label">Play Profit</div><div class="trade-card-value green" id="playProfit">+0.00 USDT</div></div>
         <button class="dump-btn" onclick="handleDump()">Dump It</button>
-
-        <div class="drag-handle" style="margin-top:16px;">
-          <div class="drag-handle-dots">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-
+        <div class="drag-handle" style="margin-top:16px;"><div class="drag-handle-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
         <div class="trades-log-header" style="margin-top:8px;">
           <div class="trades-log-title">Trades Log</div>
           <label class="checkbox-label">Current Mint Only <div class="checkbox-custom">✓</div></label>
         </div>
-
         <div class="log-tabs">
           <button class="log-tab active" id="logMain" onclick="switchLogTab('main')">Main</button>
           <button class="log-tab" id="logMM" onclick="switchLogTab('mm')">Market Maker</button>
         </div>
-
-        <table class="log-table">
-          <thead>
-            <tr>
-              <th>Wallet</th>
-              <th>USDT ⇅</th>
-              <th>Mint</th>
-              <th>Time ⇅</th>
-            </tr>
-          </thead>
-        </table>
+        <table class="log-table"><thead><tr><th>Wallet</th><th>USDT ⇅</th><th>Mint</th><th>Time ⇅</th></tr></thead></table>
         <div class="log-empty">No trades yet.</div>
       </div>
     </div>
-
     <div class="panel-section" id="panelLaunch">
       <div class="launch-content">
         <div class="step-indicator">
-          <div class="step active"><div class="step-num">1</div><span>Token</span></div>
-          <span class="step-arrow">›</span>
-          <div class="step"><div class="step-num">2</div><span>Socials</span></div>
-          <span class="step-arrow">›</span>
+          <div class="step active"><div class="step-num">1</div><span>Token</span></div><span class="step-arrow">›</span>
+          <div class="step"><div class="step-num">2</div><span>Socials</span></div><span class="step-arrow">›</span>
           <div class="step"><div class="step-num">3</div><span>Wallets</span></div>
         </div>
-
         <div class="form-group">
           <div class="form-label">Copy CA metadata</div>
-          <div style="display:flex;gap:8px;">
-            <input type="text" class="form-input" placeholder="Paste a token CA to autofill" style="flex:1;">
-            <button class="btn">📋 Copy</button>
-          </div>
+          <div style="display:flex;gap:8px;"><input type="text" class="form-input" placeholder="Paste a token CA to autofill" style="flex:1;"><button class="btn">📋 Copy</button></div>
         </div>
-
         <div class="form-group">
           <div class="form-label">Launching on: <span class="required">*</span></div>
-          <select class="select-input">
-            <option>🟢 PumpFun</option>
-            <option>Raydium</option>
-            <option>Meteora</option>
-          </select>
+          <select class="select-input"><option>🟢 PumpFun</option><option>Raydium</option><option>Meteora</option></select>
         </div>
-
         <div class="form-row">
-          <div class="form-group">
-            <div class="form-label">Name <span class="required">*</span></div>
-            <input type="text" class="form-input" placeholder="Name of your token">
-          </div>
-          <div class="form-group">
-            <div class="form-label">Symbol <span class="required">*</span></div>
-            <input type="text" class="form-input" placeholder='E.g. "USDT"'>
-          </div>
+          <div class="form-group"><div class="form-label">Name <span class="required">*</span></div><input type="text" class="form-input" placeholder="Name of your token"></div>
+          <div class="form-group"><div class="form-label">Symbol <span class="required">*</span></div><input type="text" class="form-input" placeholder='E.g. "USDT"'></div>
         </div>
-
         <div class="form-group">
           <div class="form-label">Description</div>
           <textarea class="form-textarea" placeholder='E.g. "First community token"'></textarea>
           <div class="char-counter">0/500</div>
         </div>
-
         <div class="form-group">
           <div class="form-label">Image <span class="required">*</span></div>
-          <div class="upload-area">
-            <div class="upload-icon">⬆</div>
-            <div class="upload-text">Upload File</div>
-            <div class="upload-hint">PNG, JPG, WEBP or GIF · max 10 MB</div>
-          </div>
+          <div class="upload-area"><div class="upload-icon">⬆</div><div class="upload-text">Upload File</div><div class="upload-hint">PNG, JPG, WEBP or GIF · max 10 MB</div></div>
         </div>
-
         <button class="next-btn">Next ›</button>
       </div>
     </div>
@@ -1084,33 +712,13 @@
       <button class="btn btn-accent" style="padding:4px 12px;font-size:11px;" id="connectBtn" onclick="connectWallet()">Connect</button>
     </div>
     <div class="divider-v"></div>
-    <div class="speed-toggle">
-      <button class="speed-btn">Fast</button>
-      <button class="speed-btn active">Turbo</button>
-    </div>
-    <div class="setting-group">
-      <span class="setting-label">Priority Fee</span>
-      <input type="text" class="tip-input" value="0.00">
-      <button class="icon-btn" style="width:20px;height:20px;font-size:10px;">≡</button>
-    </div>
-    <div class="setting-group">
-      <div class="mini-toggle" id="mevToggle" onclick="this.classList.toggle('off')"></div>
-      <span class="setting-label">MEV protection</span>
-    </div>
-    <div class="setting-group">
-      <span class="setting-label">Fake Trading</span>
-      <input type="text" class="pct-input" value="50">
-      <span class="setting-label">%</span>
-    </div>
-    <div class="setting-group">
-      <span class="setting-label">Slippage</span>
-      <input type="text" class="pct-input" value="5">
-      <span class="setting-label">%</span>
-    </div>
+    <div class="speed-toggle"><button class="speed-btn">Fast</button><button class="speed-btn active">Turbo</button></div>
+    <div class="setting-group"><span class="setting-label">Priority Fee</span><input type="text" class="tip-input" value="0.00"><button class="icon-btn" style="width:20px;height:20px;font-size:10px;">≡</button></div>
+    <div class="setting-group"><div class="mini-toggle" id="mevToggle" onclick="this.classList.toggle('off')"></div><span class="setting-label">MEV protection</span></div>
+    <div class="setting-group"><span class="setting-label">Fake Trading</span><input type="text" class="pct-input" value="50"><span class="setting-label">%</span></div>
+    <div class="setting-group"><span class="setting-label">Slippage</span><input type="text" class="pct-input" value="5"><span class="setting-label">%</span></div>
   </div>
-  <div class="bottom-bar-right">
-    <button class="btn btn-ghost" style="font-size:11px;">📖 Tutorial</button>
-  </div>
+  <div class="bottom-bar-right"><button class="btn btn-ghost" style="font-size:11px;">📖 Tutorial</button></div>
 </div>
 
 <script>
@@ -1119,10 +727,7 @@
     overlay.classList.add('closing');
     setTimeout(() => { overlay.style.display = 'none'; }, 300);
   }
-
-  document.getElementById('popupOverlay').addEventListener('click', function(e) {
-    if (e.target === this) closePopup();
-  });
+  document.getElementById('popupOverlay').addEventListener('click', function(e) { if (e.target === this) closePopup(); });
 
   function openLockLp() {
     const overlay = document.getElementById('lockLpOverlay');
@@ -1130,66 +735,47 @@
     void overlay.offsetWidth;
     overlay.classList.remove('closing');
   }
-
   function closeLockLp() {
     const overlay = document.getElementById('lockLpOverlay');
     overlay.classList.add('closing');
     setTimeout(() => { overlay.style.display = 'none'; }, 300);
   }
-
-  document.getElementById('lockLpOverlay').addEventListener('click', function(e) {
-    if (e.target === this) closeLockLp();
-  });
+  document.getElementById('lockLpOverlay').addEventListener('click', function(e) { if (e.target === this) closeLockLp(); });
 
   function copyTx(hash) {
-    navigator.clipboard.writeText(hash).then(() => {
-      alert('TX Hash copied to clipboard!');
-    }).catch(err => {
-      console.error('Failed to copy: ', err);
-    });
+    navigator.clipboard.writeText(hash).then(() => alert('TX Hash copied to clipboard!')).catch(err => console.error('Failed to copy: ', err));
   }
-
   function closeNotification() {
     const banner = document.getElementById('notificationBanner');
     banner.style.animation = 'slideDown 0.3s ease-out reverse';
     setTimeout(() => { banner.style.display = 'none'; }, 300);
   }
-
   function switchPanel(panel) {
     const tradeTab = document.getElementById('tabTrade');
     const launchTab = document.getElementById('tabLaunch');
     const tradePanel = document.getElementById('panelTrade');
     const launchPanel = document.getElementById('panelLaunch');
-
     if (panel === 'trade') {
-      tradeTab.classList.add('active-trade');
-      tradeTab.classList.remove('active-launch');
+      tradeTab.classList.add('active-trade'); tradeTab.classList.remove('active-launch');
       launchTab.classList.remove('active-trade', 'active-launch');
-      tradePanel.classList.add('active');
-      launchPanel.classList.remove('active');
+      tradePanel.classList.add('active'); launchPanel.classList.remove('active');
     } else {
-      launchTab.classList.add('active-launch');
-      launchTab.classList.remove('active-trade');
+      launchTab.classList.add('active-launch'); launchTab.classList.remove('active-trade');
       tradeTab.classList.remove('active-trade', 'active-launch');
-      launchPanel.classList.add('active');
-      tradePanel.classList.remove('active');
+      launchPanel.classList.add('active'); tradePanel.classList.remove('active');
     }
   }
-
   function switchBuySell(mode) {
     const btnBuy = document.getElementById('btnBuy');
     const btnSell = document.getElementById('btnSell');
     if (mode === 'buy') {
-      btnBuy.classList.add('active-buy');
-      btnBuy.classList.remove('active-sell');
+      btnBuy.classList.add('active-buy'); btnBuy.classList.remove('active-sell');
       btnSell.classList.remove('active-buy', 'active-sell');
     } else {
-      btnSell.classList.add('active-sell');
-      btnSell.classList.remove('active-buy');
+      btnSell.classList.add('active-sell'); btnSell.classList.remove('active-buy');
       btnBuy.classList.remove('active-buy', 'active-sell');
     }
   }
-
   let txDelay = 0;
   function adjustDelay(delta) {
     txDelay = Math.max(0, txDelay + delta);
@@ -1199,47 +785,35 @@
     document.getElementById('estTime').innerHTML = `${total.toFixed(1)}s <span style="font-size:12px;color:var(--text-secondary);font-weight:500;">(total)</span>`;
     document.getElementById('progressFill').style.width = `${Math.min(txDelay * 10, 100)}%`;
   }
-
   function switchLogTab(tab) {
     const main = document.getElementById('logMain');
     const mm = document.getElementById('logMM');
     if (tab === 'main') { main.classList.add('active'); mm.classList.remove('active'); }
     else { mm.classList.add('active'); main.classList.remove('active'); }
   }
-
   function handleDump() { alert('Dump It action triggered!'); }
-
   function connectWallet() {
     const dot = document.querySelector('.status-dot');
     const text = document.getElementById('walletText');
     const btn = document.getElementById('connectBtn');
     if (dot.classList.contains('connected')) {
-      dot.classList.remove('connected');
-      text.textContent = 'Wallet not connected';
-      text.style.color = 'var(--text-secondary)';
-      btn.textContent = 'Connect';
+      dot.classList.remove('connected'); text.textContent = 'Wallet not connected'; text.style.color = 'var(--text-secondary)'; btn.textContent = 'Connect';
     } else {
-      dot.classList.add('connected');
-      text.textContent = 'Wallet connected';
-      text.style.color = 'var(--success)';
-      btn.textContent = 'Disconnect';
+      dot.classList.add('connected'); text.textContent = 'Wallet connected'; text.style.color = 'var(--success)'; btn.textContent = 'Disconnect';
     }
   }
-
   document.querySelectorAll('.tf-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     });
   });
-
   document.querySelectorAll('.speed-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     });
   });
-
   const textarea = document.querySelector('.form-textarea');
   const counter = document.querySelector('.char-counter');
   if (textarea && counter) {
@@ -1249,15 +823,8 @@
       counter.style.color = len > 450 ? 'var(--danger)' : 'var(--text-muted)';
     });
   }
-
-  document.querySelector('.upload-area').addEventListener('click', () => {
-    alert('File upload dialog would open here.');
-  });
-
-  document.querySelectorAll('.checkbox').forEach(cb => {
-    cb.addEventListener('click', () => cb.classList.toggle('checked'));
-  });
+  document.querySelector('.upload-area').addEventListener('click', () => { alert('File upload dialog would open here.'); });
+  document.querySelectorAll('.checkbox').forEach(cb => { cb.addEventListener('click', () => cb.classList.toggle('checked')); });
 </script>
-
 </body>
 </html>
